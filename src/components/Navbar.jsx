@@ -20,19 +20,31 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
 
         <div className="flex items-center justify-between h-20">
 
-          {/* LOGO */}
-          <NavLink
-            to="/"
-            className="text-xl sm:text-2xl font-bold"
-          >
-            PK <span className="text-yellow-500">Construction</span>
-          </NavLink>
+          {/* ================= LOGO + LANGUAGE ================= */}
+          <div className="flex items-center gap-3">
 
-          {/* DESKTOP MENU */}
+            <NavLink
+              to="/"
+              className="text-lg sm:text-2xl font-bold whitespace-nowrap"
+            >
+              PK <span className="text-yellow-500">Construction</span>
+            </NavLink>
+
+            {/* LANGUAGE SWITCH */}
+            <button
+              onClick={toggleLang}
+              className="border border-gray-300 px-2 sm:px-3 py-1 rounded-md text-xs sm:text-sm hover:bg-gray-100 transition"
+            >
+              {lang === "en" ? "മ" : "EN"}
+            </button>
+
+          </div>
+
+          {/* ================= DESKTOP MENU ================= */}
           <nav className="hidden md:flex items-center gap-8">
 
             <NavLink to="/" className={linkStyle}>
@@ -51,17 +63,9 @@ export default function Navbar() {
               {lang === "en" ? "Contact" : "ബന്ധപ്പെടുക"}
             </NavLink>
 
-            {/* LANGUAGE BUTTON */}
-            <button
-              onClick={toggleLang}
-              className="border px-3 py-1 rounded-md text-sm hover:bg-gray-100 transition"
-            >
-              {lang === "en" ? "മലയാളം" : "English"}
-            </button>
-
           </nav>
 
-          {/* MOBILE MENU BUTTON */}
+          {/* ================= MOBILE MENU BUTTON ================= */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             className="md:hidden"
@@ -73,7 +77,7 @@ export default function Navbar() {
 
       </div>
 
-      {/* MOBILE MENU */}
+      {/* ================= MOBILE MENU ================= */}
       <div
         className={`md:hidden bg-white border-t overflow-hidden transition-all duration-300 ${
           menuOpen ? "max-h-[400px]" : "max-h-0"
@@ -113,17 +117,6 @@ export default function Navbar() {
           >
             {lang === "en" ? "Contact" : "ബന്ധപ്പെടുക"}
           </NavLink>
-
-          {/* LANGUAGE */}
-          <button
-            onClick={() => {
-              toggleLang();
-              closeMenu();
-            }}
-            className="border px-4 py-2 rounded-md w-fit text-sm"
-          >
-            {lang === "en" ? "മലയാളം" : "English"}
-          </button>
 
           {/* CALL BUTTON */}
           <a

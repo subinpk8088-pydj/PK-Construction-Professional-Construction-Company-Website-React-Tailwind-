@@ -1,24 +1,14 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState } from "react";
 
 const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState("en");
 
-  // load saved language
-  useEffect(() => {
-    const saved = localStorage.getItem("lang");
-    if (saved) {
-      setLang(saved);
-    }
-  }, []);
+  // DEFAULT LANGUAGE = MALAYALAM
+  const [lang, setLang] = useState("ml");
 
   const toggleLang = () => {
-    setLang((prev) => {
-      const newLang = prev === "en" ? "ml" : "en";
-      localStorage.setItem("lang", newLang);
-      return newLang;
-    });
+    setLang((prev) => (prev === "en" ? "ml" : "en"));
   };
 
   return (
@@ -28,4 +18,6 @@ export function LanguageProvider({ children }) {
   );
 }
 
-export const useLanguage = () => useContext(LanguageContext);
+export function useLanguage() {
+  return useContext(LanguageContext);
+}
