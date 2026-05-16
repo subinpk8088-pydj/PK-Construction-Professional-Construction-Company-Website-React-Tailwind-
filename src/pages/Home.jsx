@@ -7,7 +7,28 @@ export default function Home() {
   const [filter, setFilter] = useState("All");
   const { lang } = useLanguage();
 
-  const categories = ["All", "Interior", "Construction", "Tiles", "Lighting"];
+  const categories = [
+    {
+      en: "All",
+      ml: "എല്ലാം",
+    },
+    {
+      en: "Interior",
+      ml: "ഇന്റീരിയർ",
+    },
+    {
+      en: "Construction",
+      ml: "നിർമാണം",
+    },
+    {
+      en: "Tiles",
+      ml: "ടൈൽസ്",
+    },
+    {
+      en: "Lighting",
+      ml: "ലൈറ്റിംഗ്",
+    },
+  ];
 
   const filtered =
     filter === "All"
@@ -18,7 +39,9 @@ export default function Home() {
     const phone = "919496313744";
 
     const msg = encodeURIComponent(
-      "Hi PK Construction, I want to discuss a construction project."
+      lang === "en"
+        ? "Hi Thozhilji Construction, I want to discuss a construction project."
+        : "ഹലോ തൊഴിൽജി കൺസ്ട്രക്ഷൻ, എനിക്ക് ഒരു നിർമ്മാണ പ്രവർത്തനം സംബന്ധിച്ച് സംസാരിക്കണം."
     );
 
     window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
@@ -46,7 +69,7 @@ export default function Home() {
           <div className="max-w-3xl">
 
             <p className="text-yellow-400 uppercase tracking-[4px] text-xs sm:text-sm mb-4">
-              PK Construction
+              Thozhilji Construction
             </p>
 
             <h1 className="text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-6">
@@ -59,6 +82,7 @@ export default function Home() {
 
             <div className="flex flex-col sm:flex-row gap-4">
 
+              {/* WHATSAPP BUTTON */}
               <button
                 onClick={openWhatsApp}
                 className="bg-yellow-500 hover:bg-yellow-400 text-black px-7 py-4 rounded-lg font-semibold transition w-full sm:w-auto"
@@ -66,11 +90,12 @@ export default function Home() {
                 {text[lang].heroBtn}
               </button>
 
+              {/* CALL BUTTON */}
               <a
                 href="tel:+919447488537"
                 className="border border-white hover:bg-white hover:text-black px-7 py-4 rounded-lg transition text-center w-full sm:w-auto"
               >
-                {lang === "en" ? "Call Now" : "ഇപ്പോൾ വിളിക്കുക"}
+                {text[lang].callNow}
               </a>
 
             </div>
@@ -90,7 +115,9 @@ export default function Home() {
             <div>
 
               <p className="text-yellow-500 font-semibold mb-3 uppercase tracking-wide">
-                {lang === "en" ? "About Company" : "കമ്പനിയെക്കുറിച്ച്"}
+                {lang === "en"
+                  ? "About Company"
+                  : "കമ്പനിയെക്കുറിച്ച്"}
               </p>
 
               <h2 className="text-3xl sm:text-4xl font-bold mb-6">
@@ -126,6 +153,7 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-10">
 
             <div>
+
               <p className="text-yellow-500 font-semibold uppercase tracking-wide mb-2">
                 Portfolio
               </p>
@@ -133,6 +161,7 @@ export default function Home() {
               <h2 className="text-3xl sm:text-4xl font-bold">
                 {text[lang].projectsTitle}
               </h2>
+
             </div>
 
             {/* FILTERS */}
@@ -140,15 +169,15 @@ export default function Home() {
 
               {categories.map((cat) => (
                 <button
-                  key={cat}
-                  onClick={() => setFilter(cat)}
+                  key={cat.en}
+                  onClick={() => setFilter(cat.en)}
                   className={`px-4 py-2 rounded-full text-sm transition ${
-                    filter === cat
+                    filter === cat.en
                       ? "bg-black text-white"
                       : "bg-gray-100 hover:bg-gray-200"
                   }`}
                 >
-                  {cat}
+                  {lang === "en" ? cat.en : cat.ml}
                 </button>
               ))}
 
@@ -213,10 +242,11 @@ export default function Home() {
             onClick={openWhatsApp}
             className="bg-yellow-500 hover:bg-yellow-400 text-black px-8 py-4 rounded-lg font-semibold transition w-full sm:w-auto"
           >
-            {text[lang].ctaBtn}
+            {text[lang].contactBtn}
           </button>
 
         </div>
+
       </section>
 
     </div>

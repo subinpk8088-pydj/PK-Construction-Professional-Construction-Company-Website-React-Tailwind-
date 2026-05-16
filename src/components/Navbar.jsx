@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { text } from "../data/text";
 
 export default function Navbar() {
   const { lang, toggleLang } = useLanguage();
@@ -34,6 +35,7 @@ export default function Navbar() {
               <span className="text-black">
                 {lang === "en" ? "Thozhilji" : "തൊഴിൽജി"}
               </span>{" "}
+
               <span className="text-yellow-500">
                 Construction
               </span>
@@ -68,6 +70,14 @@ export default function Navbar() {
               {lang === "en" ? "Contact" : "ബന്ധപ്പെടുക"}
             </NavLink>
 
+            {/* DESKTOP CALL BUTTON */}
+            <a
+              href="tel:+919447488537"
+              className="bg-yellow-500 hover:bg-yellow-400 transition text-black px-5 py-2 rounded-lg font-semibold"
+            >
+              {text[lang].callNow}
+            </a>
+
           </nav>
 
           {/* ================= MOBILE MENU BUTTON ================= */}
@@ -85,7 +95,7 @@ export default function Navbar() {
       {/* ================= MOBILE MENU ================= */}
       <div
         className={`md:hidden bg-white border-t overflow-hidden transition-all duration-300 ${
-          menuOpen ? "max-h-[400px]" : "max-h-0"
+          menuOpen ? "max-h-[450px]" : "max-h-0"
         }`}
       >
 
@@ -123,12 +133,12 @@ export default function Navbar() {
             {lang === "en" ? "Contact" : "ബന്ധപ്പെടുക"}
           </NavLink>
 
-          {/* CALL BUTTON */}
+          {/* MOBILE CALL BUTTON */}
           <a
             href="tel:+919447488537"
-            className="bg-yellow-500 text-black text-center px-5 py-3 rounded-lg font-semibold"
+            className="bg-yellow-500 hover:bg-yellow-400 transition text-black text-center px-5 py-3 rounded-lg font-semibold"
           >
-            {lang === "en" ? "Call Now" : "ഇപ്പോൾ വിളിക്കുക"}
+            {text[lang].callNow}
           </a>
 
         </nav>
