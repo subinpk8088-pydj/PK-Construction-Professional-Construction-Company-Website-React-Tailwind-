@@ -7,13 +7,12 @@ export default function Footer() {
   const { lang } = useLanguage();
 
   const whatsappMessage = encodeURIComponent(
-    "Hi PK Construction, I would like to discuss a construction project."
+    "Hi Thozhilji Construction, I would like to discuss a construction project."
   );
 
   return (
     <footer className="bg-black text-white mt-20">
 
-      {/* TOP */}
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14">
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -21,19 +20,24 @@ export default function Footer() {
           {/* COMPANY */}
           <div>
 
-            <h2 className="text-2xl font-bold mb-4">
-              PK <span className="text-yellow-500">Construction</span>
+            <h2 className="text-2xl font-bold mb-4 leading-tight">
+              <span className="text-white">
+                {lang === "en" ? "Thozhilji" : "തൊഴിൽജി"}
+              </span>{" "}
+              <span className="text-yellow-500">
+                Construction
+              </span>
             </h2>
 
             <p className="text-gray-400 leading-relaxed text-sm">
               {lang === "en"
-                ? "Professional residential and commercial construction services with trusted workmanship and quality execution."
+                ? "Professional residential and commercial construction services with trusted workmanship and modern quality standards."
                 : "വിശ്വാസ്യതയും ഗുണമേന്മയും ഉറപ്പുള്ള റെസിഡൻഷ്യൽ, കൊമേഴ്സ്യൽ നിർമ്മാണ സേവനങ്ങൾ."}
             </p>
 
           </div>
 
-          {/* QUICK LINKS */}
+          {/* LINKS */}
           <div>
 
             <h3 className="text-lg font-semibold mb-4">
@@ -111,7 +115,6 @@ export default function Footer() {
                 <span>{company.location}</span>
               </div>
 
-              {/* WHATSAPP */}
               <a
                 href={`https://wa.me/${company.whatsapp.replace(
                   "+",
@@ -140,7 +143,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-gray-500">
 
           <p>
-            © {new Date().getFullYear()} PK Construction.
+            © {new Date().getFullYear()} Thozhilji Construction.
           </p>
 
           <p>

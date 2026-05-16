@@ -29,9 +29,14 @@ export default function Navbar() {
 
             <NavLink
               to="/"
-              className="text-lg sm:text-2xl font-bold whitespace-nowrap"
+              className="text-lg sm:text-2xl font-bold whitespace-nowrap leading-tight"
             >
-              PK <span className="text-yellow-500">Construction</span>
+              <span className="text-black">
+                {lang === "en" ? "Thozhilji" : "തൊഴിൽജി"}
+              </span>{" "}
+              <span className="text-yellow-500">
+                Construction
+              </span>
             </NavLink>
 
             {/* LANGUAGE SWITCH */}
